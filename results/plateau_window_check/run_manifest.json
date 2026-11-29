@@ -1,0 +1,26 @@
+{
+  "reproduces_legacy_tables_8_and_9": true,
+  "input_sha256": "a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb",
+  "script_sha256": "7e7aaf3abb860589773ebff3d5061a30f634196a3e267dc82e5bf63e4121081f",
+  "historical_manuscript": "1847e28",
+  "training_size": 296,
+  "holdout_size": 74,
+  "bootstrap_refits": 200,
+  "split_seed": 42,
+  "rf_seed": 42,
+  "trees": 100,
+  "grid_points": 200,
+  "window_points": 5,
+  "lowess_frac": 0.45,
+  "python": "3.12.14",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.1",
+    "shap": "0.47.2",
+    "statsmodels": "0.14.2",
+    "openpyxl": "3.1.5"
+  }
+}

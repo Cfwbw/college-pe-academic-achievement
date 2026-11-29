@@ -1,0 +1,7 @@
+feature,shap_importance,shap_rank,permutation_importance,permutation_rank,rank_difference,median_rank,rank_q25,rank_q75,top1_freq,top2_freq,top3_freq,consistency_note
+PSC,3.0727456870898786,1,0.40119797584561223,1,0,1.0,1.0,2.0,0.565,0.21,0.225,SHAP and permutation rankings are closely aligned.
+SE,2.229666729896711,2,0.1375850712603555,3,1,2.0,1.0,3.0,0.32,0.26,0.42,SHAP and permutation rankings are closely aligned.
+EPA,1.9649899254274774,3,0.21510283793018425,2,1,2.0,2.0,3.0,0.115,0.53,0.355,SHAP and permutation rankings are closely aligned.
+AGE,0.2618190885460008,4,0.010721705488732976,4,0,5.0,4.0,5.0,0.0,0.0,0.0,SHAP and permutation rankings are closely aligned.
+PHLE,0.17561884019424254,5,-0.0030065640801870946,6,1,4.0,4.0,5.0,0.0,0.0,0.0,SHAP and permutation rankings are closely aligned.
+GENDER,0.11243163535470256,6,0.0006327468791501775,5,1,6.0,6.0,6.0,0.0,0.0,0.0,SHAP and permutation rankings are closely aligned.

@@ -1,0 +1,11 @@
+figure_or_panel,manuscript_asset,sha256,archive_notebook_cell_zero_based,cell_output_zero_based,verification
+1,methodological_framework_v3.png,727649099f20adb20eb9712a734963801c1d83fe08d603b25883fc87f3619830,,,Conceptual diagram in the manuscript Git tree
+2a,figure_shap_beeswarm.png,b4c612287f93d84267e9ab176c525b5e1333f7ca7ebd789ae0c7e35dd8651e21,16,1,Exact byte match to the saved notebook image
+2b,figure_shap_bar.png,0d32905c20b4c1d673f20dd1e2cf662fce066a87d41a16fe43ed58f43fe906fb,16,3,Exact byte match to the saved notebook image
+2c,figure_permutation_importance.png,17ae17944596662ad02fded69211d8f9ffbb7883c1b9df916ebe171feb4c8e76,16,4,Exact byte match to the saved notebook image
+3a,figure_psc_shap_dependence.png,018c1d7096df98266d155ce739aab7a15d92bf9388b62e8b89eda9b708a373d2,20,0,Exact byte match to the saved notebook image
+3b,figure_epa_shap_dependence.png,687a1b74915bb990f727a8737f6e6f26c4d9f205577ac4e4d95d7f18c5b9849b,20,2,Exact byte match to the saved notebook image
+3c,figure_se_shap_dependence.png,e68da7e919ad623bbeefbc941a089c3810ec6240183a148a437e2de1cbda7b56,20,4,Exact byte match to the saved notebook image
+4a,figure_psc_pdp_ice.png,f310aeb0f1514bb9301d961bb0860f298b25bbcb986fc702353ded0750e397f8,20,1,Exact byte match to the saved notebook image
+4b,figure_epa_pdp_ice.png,4f1e2da2a3bd947b3c20845a1c6458002924b606f8bfb643107c808e08bd7e12,20,3,Exact byte match to the saved notebook image
+4c,figure_se_pdp_ice.png,1bbb536fb2d096aca85bb31c0e633019727fe573205808d89fbe96dc7045f15c,20,5,Exact byte match to the saved notebook image

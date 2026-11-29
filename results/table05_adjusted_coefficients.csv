@@ -1,0 +1,12 @@
+predictor_or_level,contrast_or_unit,training_n,coefficient,HC3_standard_error,lower_95_CI,upper_95_CI
+Intercept,Intercept; predictor zero points lie outside the age support,296,77.2106,6.7949,63.8929,90.5283
+Age,Per year,296,-0.8387,0.3101,-1.4464,-0.2309
+SE,Per saved score point,296,0.3942,0.1010,0.1962,0.5923
+PSC,Per saved score point,296,0.0500,0.0163,0.0181,0.0820
+EPA,Per saved score point,296,0.1627,0.0307,0.1025,0.2229
+Male,male versus female,296,0.4284,0.4757,-0.5040,1.3609
+Graduate or Postgraduate Education,Graduate or Postgraduate Education versus Bachelor’s Degree Education,296,-2.8169,0.6999,-4.1888,-1.4451
+Lower Secondary Education,Lower Secondary Education versus Bachelor’s Degree Education,296,-1.0771,0.5341,-2.1239,-0.0304
+Post-Secondary Education or Vocational Education,Post-Secondary Education or Vocational Education versus Bachelor’s Degree Education,296,-0.9462,0.6820,-2.2830,0.3906
+Primary Education,Primary Education versus Bachelor’s Degree Education,296,-0.2957,0.8494,-1.9605,1.3692
+Upper Secondary Education,Upper Secondary Education versus Bachelor’s Degree Education,296,-1.2107,0.6012,-2.3891,-0.0323
