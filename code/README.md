@@ -2,18 +2,18 @@
 
 ## Running the analyses
 
-Run the commands from the repository root. Place an unmodified copy of the reviewed workbook there as `analysis_dataset.xlsx`. Use Python 3.12 and the [package versions used in the analysis](../results/plateau_window_check/run_manifest.json). The notebook also uses Jupyter, IPython, Matplotlib and seaborn. The GAM analysis uses patsy 0.5.6.
+Run the commands from the repository root. Place an unmodified copy of the reviewed workbook there as `analysis_dataset.xlsx`. The Python analyses used Python 3.12, NumPy 1.26.4, pandas 2.2.2, SciPy 1.13.1, scikit-learn 1.5.1, statsmodels 0.14.2, SHAP 0.47.2 and openpyxl 3.1.5. The notebook also uses Jupyter, IPython, Matplotlib and seaborn. The GAM analysis uses patsy 0.5.6.
 
-For the predictive models and SHAP figures, copy the [analysis notebook](01_fixed_holdout_and_explanations.ipynb) into a new working directory. Set `PE_ANALYSIS_DATA` to the workbook’s absolute path before starting Jupyter, then run all cells in order.
+For the predictive models and SHAP figures, copy the [analysis notebook](01_fixed_holdout_and_explanations.ipynb) into a new working directory such as `runs/notebook/`. Set `PE_ANALYSIS_DATA` to the workbook’s absolute path before starting Jupyter, then run all cells in order.
 
 | Purpose | Command |
 |---|---|
 | Tables 1–3 and scale reliability | `python verification/check_descriptive_tables.py --data analysis_dataset.xlsx` |
 | HC3 regression, GAM and PSC removal | `python code/02_hc3_ablation_gam.py analysis_dataset.xlsx runs/models` |
-| Table 7 bootstrap ranks | `python code/03_reconcile_bootstrap_ranks.py --output runs/ranks` |
+| Table 7 bootstrap ranks | `python code/03_reconcile_bootstrap_ranks.py --input runs/notebook/shap_rank_stability.csv --output runs/ranks` |
 | Tables 8–9 SHAP plateau check | `python code/05_check_plateau_windows.py analysis_dataset.xlsx runs/plateau` |
 
-Use new output directories for each run. The rank check uses the included [rank data](archived_rank_input.csv).
+Use new output directories for each run. Run the notebook before the Table 7 check and supply the path to its `shap_rank_stability.csv` file.
 
 ## Reliability results
 

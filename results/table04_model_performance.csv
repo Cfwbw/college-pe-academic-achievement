@@ -1,7 +1,0 @@
-model,training_n,test_n,R2,RMSE_points,MAE_points,MAPE_percent,evidence
-LR,296,74,0.8440,3.0432,2.3161,2.78,Recalculated from archived predictions and grades in the model input file
-GAM,296,74,0.8535,2.9485,2.3367,2.81,Recalculated from archived predictions and grades in the model input file
-SVR,296,74,0.7579,3.7909,2.5115,3.11,Checked against archived reproduction metrics
-DT,296,74,0.7575,3.7937,2.6622,3.19,Checked against archived reproduction metrics
-RF,296,74,0.9007,2.4283,1.9045,2.28,Recalculated from archived predictions and grades in the model input file
-MLP,296,74,0.7802,3.6121,2.6551,3.20,Checked against archived reproduction metrics

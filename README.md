@@ -5,4 +5,3 @@ Supporting materials for the analysis of 370 students. Refitting the models requ
 - [Variable definitions and coding](Variable_dictionary.csv)
 - [Scoring formulas and data provenance](Scoring_and_data_provenance.md)
 - [Analysis code and verification instructions](code/README.md)
-- [Results for Tables 1–9 and figure checksums](results/README.md)

@@ -1,3 +1,0 @@
-model,test_n,full_MAE_points,without_PSC_MAE_points,difference_in_MAE_points,without_PSC_RMSE_points,without_PSC_R2
-LR,74,2.3161,2.5766,0.2604,3.1744,0.8302
-RF,74,1.9045,2.4407,0.5362,3.2109,0.8263
