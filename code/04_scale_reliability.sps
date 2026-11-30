@@ -3,8 +3,8 @@
 * The range includes the item headers and all 370 cases.
 GET DATA
   /TYPE=XLSX
-  /FILE='实际分析数据.xlsx'
-  /SHEET=NAME '汇总'
+  /FILE='analysis_dataset.xlsx'
+  /SHEET=INDEX 1
   /CELLRANGE=RANGE 'A1:AY371'
   /READNAMES=ON.
 EXECUTE.

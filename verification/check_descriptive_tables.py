@@ -70,11 +70,23 @@ def read_records(path):
 
     workbook = load_workbook(path, read_only=True, data_only=True)
     try:
-        sheet = "汇总" if "汇总" in workbook.sheetnames else "最终结果"
-        rows = workbook[sheet].values
-        header = next(rows)
+        analysis_fields = {PARENT, "gender", *MEASURES}
+        item_fields = {f"{prefix}{i}" for prefix, count, _ in ITEM_SCALES.values()
+                       for i in range(1, count + 1)}
+        candidates = []
+        for sheet in workbook.worksheets:
+            rows = sheet.values
+            header = next(rows, ())
+            if analysis_fields.issubset(header):
+                candidates.append((header, rows))
+        if len(candidates) != 1:
+            raise ValueError("Expected exactly one worksheet with the seven analysis fields.")
+        header, rows = candidates[0]
+        present_items = item_fields.intersection(header)
+        if present_items and present_items != item_fields:
+            raise ValueError("The analysis worksheet contains an incomplete set of scale items.")
         records = [dict(zip(header, row)) for row in rows if any(value is not None for value in row)]
-        return records, sheet == "汇总"
+        return records, bool(present_items)
     finally:
         workbook.close()
 

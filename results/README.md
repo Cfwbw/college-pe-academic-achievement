@@ -1,8 +1,8 @@
 # Manuscript tables and figures
 
-The reviewed workbook is `实际分析数据.xlsx`, worksheet `汇总` (SHA-256 `a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb`). Its six predictors and academic achievement outcome match all 2,590 corresponding values in the 370 rows of the archived model input, `最终结果.csv` (SHA-256 `8e8b1164b2ab3cfa456d41dc8f9b45cf7b47fa51f2163648483f748f9d941bae`). The comparisons below refer to manuscript revision `1847e28`. This directory contains aggregate results, per-refit boundary estimates and figure checksums.
+The first worksheet of the reviewed analysis workbook (SHA-256 `a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb`) contains 370 student records. Its six predictors and academic achievement outcome match all 2,590 corresponding values in the 370 rows of the archived nine-column model-input CSV (SHA-256 `8e8b1164b2ab3cfa456d41dc8f9b45cf7b47fa51f2163648483f748f9d941bae`). The nine tables and ten figure assets were checked against manuscript revision `b2c233b`. The tables are unchanged from the earlier verification against revision `1847e28`. This directory contains aggregate results, per-refit boundary estimates and figure checksums.
 
-The script in `verification/` reproduced all 21 comparisons for Tables 1–3 directly from the reviewed workbook. It also recalculated raw Cronbach’s alpha from the 51 item columns across the three scales. SE rounded to 0.948 in the reviewed workbook and 0.947 in the archived SPSS analysis reported in the manuscript. Both sources yielded 0.960 for PSC and 0.737 for EPA at this precision.
+The script in `verification/` reproduced all 21 comparisons for Tables 1–3 directly from the reviewed workbook. It also recalculated raw Cronbach’s alpha from the 51 item columns across the three scales. The current manuscript reports the reviewed-workbook values of 0.948 for SE, 0.960 for PSC and 0.737 for EPA. The historical SPSS input gave 0.947 for SE and the same rounded values for PSC and EPA.
 
 | Supporting file | Verification performed |
 |---|---|
@@ -14,6 +14,8 @@ The script in `verification/` reproduced all 21 comparisons for Tables 1–3 dir
 | figure_provenance.csv | The current manuscript contains one conceptual diagram and nine analytical panels. Each analytical PNG is byte-identical to a saved output of the archived v4 notebook (SHA-256 begins `03de5393`). The exact output is located by the zero-based cell and output index in the CSV. Merely matching a file name in another notebook or figure folder does not establish this relationship. |
 
 ## Scope of verification
+
+The English-language notebook and supplementary scripts were rerun on the reviewed workbook. The fresh outputs reproduced the reported statistics in Tables 4–9 at their published precision, including the cumulative Top-3 frequencies in Table 7. The independent plateau script reproduced both archived comparison CSVs byte for byte across the main fit and 200 bootstrap refits.
 
 All model results refer to the analysis scores on the original fixed split. The checks for Tables 4 and 6 used archived predictions and performance summaries. Checks for Tables 5 and 7 used archived estimates. The supplemental experiment for Tables 8 and 9 compared the new refits with the archived estimates and the manuscript. The nine analytical panels were compared with the saved notebook output and the manuscript figure checksums. The attribution table ranks the six original variables. The beeswarm and SHAP bar figures display encoded columns. The boundary estimates summarise the fitted model within this sample and are exploratory.
 

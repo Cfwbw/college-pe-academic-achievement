@@ -20,9 +20,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from statsmodels.gam.api import BSplines, GLMGam
 
-WORKBOOK_SHEETS = {
-    "a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb": "汇总",
-    "67a9b13a4a67b5680d72b65d5315f2120fd66ec1f9335aadf358a50ea423d517": "最终结果",
+WORKBOOK_DIGESTS = {
+    "a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb",
+    "67a9b13a4a67b5680d72b65d5315f2120fd66ec1f9335aadf358a50ea423d517",
 }
 CSV_DIGEST = "8e8b1164b2ab3cfa456d41dc8f9b45cf7b47fa51f2163648483f748f9d941bae"
 ANALYSIS_COLUMNS = ["gender", "age", "parents highest level of education", "SE", "PSC", "EPA", "AA"]
@@ -171,9 +171,9 @@ def read_analysis_data(source):
     suffix = source.suffix.lower()
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if suffix == ".xlsx":
-        if digest not in WORKBOOK_SHEETS:
+        if digest not in WORKBOOK_DIGESTS:
             raise ValueError("Workbook differs from the reviewed Excel inputs.")
-        frame = pd.read_excel(source, sheet_name=WORKBOOK_SHEETS[digest],
+        frame = pd.read_excel(source, sheet_name=0,
                               usecols=ANALYSIS_COLUMNS, engine="openpyxl")
     elif suffix == ".csv" and digest == CSV_DIGEST:
         frame = pd.read_csv(source, encoding="utf-8-sig", usecols=ANALYSIS_COLUMNS)

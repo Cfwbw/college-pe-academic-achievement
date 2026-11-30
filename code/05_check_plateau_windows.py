@@ -1,6 +1,6 @@
 """Reproduce the paired five-point-window check for manuscript Tables 8 and 9.
 
-Run: python code/05_check_plateau_windows.py 实际分析数据.xlsx runs/plateau
+Run: python code/05_check_plateau_windows.py analysis_dataset.xlsx runs/plateau
 Outputs contain boundary estimates and replicate numbers, not student records.
 """
 
@@ -120,7 +120,7 @@ def run(source, output):
     data_hash = hashlib.sha256(source.read_bytes()).hexdigest()
     if data_hash != WORKBOOK_SHA256:
         raise ValueError("Input differs from the reviewed workbook.")
-    frame = pd.read_excel(source, sheet_name="汇总", usecols=NUMERIC+CATEGORICAL+["AA"])
+    frame = pd.read_excel(source, sheet_name=0, usecols=NUMERIC+CATEGORICAL+["AA"])
     if len(frame) != 370 or frame.isna().any().any():
         raise ValueError("Expected 370 complete model records.")
     train_idx, test_idx = train_test_split(np.arange(len(frame)), test_size=0.2, random_state=SEED)

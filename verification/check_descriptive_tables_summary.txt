@@ -1,10 +1,10 @@
 Verification on 30 November 2026
 
-Reviewed workbook: 实际分析数据.xlsx, worksheet 汇总, 370 records, 58 columns
+Reviewed analysis workbook: first worksheet, 370 records, 58 columns
 SHA-256: a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb
-Manuscript comparison: Git revision 1847e28, Tables 1–3
+Manuscript comparison: Tables 1–3, unchanged from Git revision 1847e28 to b2c233b
 
-The reviewed workbook and the archived nine-column model input (最终结果.csv) yielded the same 21 aggregate comparisons. All 2,590 values in the seven analysis fields also matched the model input in row order.
+The reviewed workbook and the archived nine-column model-input CSV yielded the same 21 aggregate comparisons. All 2,590 values in the seven analysis fields also matched the model input in row order.
 
 MATCH | Table 1: n, age mean, SD and range
 MATCH | Table 1: gender counts
@@ -36,4 +36,4 @@ MATCH | PSC: 40 items, valid n=370, raw alpha=0.960010937 (0.960)
 MATCH | EPA: 3 items, valid n=370, raw alpha=0.737419803 (0.737)
 3/3 reliability checks match the reviewed workbook.
 
-These coefficients use the items as stored. The archived SPSS analysis of 汇总.sav gave 0.947 for SE, 0.960 for PSC and 0.737 for EPA at the precision reported in manuscript revision 1847e28. After the SE item adjustments, the reviewed workbook yields 0.948 for SE. See Scoring_and_data_provenance.md for the item versions and their provenance.
+These coefficients use the items as stored. The archived SPSS reliability analysis gave 0.947 for SE, 0.960 for PSC and 0.737 for EPA at the precision reported in manuscript revision 1847e28. The current manuscript (b2c233b) reports the reviewed workbook values of 0.948 for SE, 0.960 for PSC and 0.737 for EPA. See Scoring_and_data_provenance.md for the item versions and their provenance.
