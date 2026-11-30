@@ -1,6 +1,6 @@
 # Theory-Guided Explainable Machine Learning for Predicting Academic Achievement in College Physical Education Courses
 
-This collection contains the analysis code, variable definitions, scoring procedures and model results for a study of 370 students. The participant-level analysis workbook and the full study questionnaire are excluded from this collection. The original questionnaire-platform export for the 370 students was not retained.
+This collection contains the analysis code, variable definitions, scoring procedures and model results for a study of 370 students. The participant-level analysis workbook and the full study questionnaire are excluded from this collection.
 
 ## Materials
 
