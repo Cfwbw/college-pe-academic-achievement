@@ -1,4 +1,4 @@
-"""Reproduce the paired five-point-window check for manuscript Tables 8 and 9.
+"""Verify manuscript Tables 8 and 9 with the five-point plateau window.
 
 Run: python code/05_check_plateau_windows.py analysis_dataset.xlsx runs/plateau
 Outputs contain boundary estimates and replicate numbers, not student records.
@@ -32,7 +32,7 @@ GRID_SIZE = 200
 SEED = 42
 REFITS = 200
 
-# Git manuscript 1847e28, in the order of BOUNDARIES. For each entry:
+# Reference values from the manuscript, in the order of BOUNDARIES. For each entry:
 # Table 8 main estimate, Table 9 bootstrap median, Q1, Q3.
 PUBLISHED = {
     "PSC": [(171.50,172.55,169.39,177.83), (163.06,163.06,158.83,182.75),
@@ -97,7 +97,7 @@ def aggregate(rows):
     summaries = []
     for name in PREDICTORS:
         reps = refits[refits["predictor"] == name]
-        for boundary, expected in zip(BOUNDARIES, PUBLISHED[name]):
+        for boundary, expected in zip(BOUNDARIES, PUBLISHED[name], strict=True):
             result = {"predictor": name, "boundary": boundary}
             for rule in ("legacy", "inclusive"):
                 column = "plateau_" + rule if boundary == "plateau_onset" else boundary
@@ -107,9 +107,14 @@ def aggregate(rows):
                 for metric, value in zip(("main", "median", "Q1", "Q3"), stats):
                     result[f"{rule}_{metric}"] = value
                 result[f"{rule}_valid"] = len(valid)
-                if rule == "legacy":
-                    result["matches_published_2dp"] = all(
-                        f"{value:.2f}" == f"{reported:.2f}" for value, reported in zip(stats, expected))
+            # The manuscript searches through the last complete five-point window.
+            matches = [
+                f"{result['inclusive_' + metric]:.2f}" == f"{reported:.2f}"
+                for metric, reported in zip(("main", "median", "Q1", "Q3"), expected, strict=True)
+            ]
+            result["matches_table_8_2dp"] = matches[0]
+            result["matches_table_9_2dp"] = all(matches[1:])
+            result["matches_published_2dp"] = all(matches)
             summaries.append(result)
     return pd.DataFrame(summaries)
 
@@ -157,11 +162,13 @@ def run(source, output):
         raise ArithmeticError("A newly identified plateau lies outside the last window.")
     iterations["newly_found"] = newly_found
     summary = aggregate(iterations)
-    validated = bool(summary["matches_published_2dp"].all())
+    table_8_matches = bool(summary["matches_table_8_2dp"].all())
+    table_9_matches = bool(summary["matches_table_9_2dp"].all())
     packages = ["numpy","pandas","scipy","scikit-learn","shap","statsmodels","openpyxl"]
-    manifest = {"reproduces_legacy_tables_8_and_9": validated, "input_sha256": data_hash,
+    manifest = {"matches_table_8_2dp": table_8_matches, "matches_table_9_2dp": table_9_matches,
+                "window_rule": "Include the last complete five-point window.", "input_sha256": data_hash,
                 "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                "historical_manuscript": "1847e28", "training_size": len(train_idx),
+                "training_size": len(train_idx),
                 "holdout_size": len(test_idx), "bootstrap_refits": REFITS, "split_seed": SEED,
                 "rf_seed": SEED, "trees": 100, "grid_points": GRID_SIZE,
                 "window_points": WINDOW, "lowess_frac": 0.45, "python": platform.python_version(),
@@ -175,8 +182,11 @@ def run(source, output):
         (stage/"run_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
         stage.rename(output)
     print(summary[summary["boundary"] == "plateau_onset"].to_string(index=False), flush=True)
-    if not validated:
-        raise RuntimeError("Legacy replay differs from the manuscript. Inspect the paired results before drawing conclusions.")
+    if not (table_8_matches and table_9_matches):
+        failures = summary.loc[~summary["matches_published_2dp"],
+                               ["predictor", "boundary", "matches_table_8_2dp", "matches_table_9_2dp"]]
+        raise RuntimeError("Values differ from the manuscript at two decimal places:\n" + failures.to_string(index=False))
+    print("Tables 8 and 9 match the five-point window results to two decimal places.", flush=True)
 
 
 if __name__ == "__main__":

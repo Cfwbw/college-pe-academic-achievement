@@ -14,6 +14,8 @@ For the predictive models and SHAP figures, copy the [analysis notebook](01_fixe
 
 Use new output directories for each run. Run the notebook before the Table 7 check and supply the path to its `shap_rank_stability.csv` file.
 
+The Tables 8–9 check includes the last complete five-point window. It compares the 12 main estimates in Table 8 and the 36 bootstrap medians and quartiles in Table 9 with the manuscript values to two decimal places.
+
 ## Reliability results
 
 Across 370 complete records, Cronbach’s α was 0.948 for SE (8 items), 0.960 for PSC (40 items) and 0.737 for EPA (3 items). To calculate these in IBM SPSS Statistics 27, set the workbook path on the `/FILE` line of the [reliability syntax](04_scale_reliability.sps) and run all commands.
