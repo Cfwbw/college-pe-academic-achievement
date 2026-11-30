@@ -8,7 +8,6 @@ For the predictive models and SHAP figures, copy the [analysis notebook](01_fixe
 
 | Purpose | Command |
 |---|---|
-| Tables 1–3 and scale reliability | `python verification/check_descriptive_tables.py --data analysis_dataset.xlsx` |
 | HC3 regression, GAM and PSC removal | `python code/02_hc3_ablation_gam.py analysis_dataset.xlsx runs/models` |
 | Table 7 bootstrap ranks | `python code/03_reconcile_bootstrap_ranks.py --input runs/notebook/shap_rank_stability.csv --output runs/ranks` |
 | Tables 8–9 SHAP plateau check | `python code/05_check_plateau_windows.py analysis_dataset.xlsx runs/plateau` |
