@@ -6,6 +6,8 @@ Run the commands from the repository root. Place an unmodified copy of the revie
 
 For the predictive models and SHAP figures, copy the [analysis notebook](01_fixed_holdout_and_explanations.ipynb) into a new working directory such as `runs/notebook/`. Set `PE_ANALYSIS_DATA` to the workbook’s absolute path before starting Jupyter, then run all cells in order.
 
+The notebook also writes `table_1_sample_characteristics.csv` and `table_3_aa_by_group.csv` in its working directory. Table 1 uses the full sample as the denominator for percentages. Table 3 summarises AA by gender and parental education using sample standard deviations and linearly interpolated quartiles.
+
 | Purpose | Command |
 |---|---|
 | HC3 regression, GAM and PSC removal | `python code/02_hc3_ablation_gam.py analysis_dataset.xlsx runs/models` |
