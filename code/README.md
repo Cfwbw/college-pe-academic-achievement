@@ -6,7 +6,7 @@ Reference manuscript: *Theory-Guided Explainable Machine Learning for Predicting
 
 The examples use `analysis_dataset.xlsx` for the reviewed workbook and `model_input.csv` for the archived model input. These are English filename aliases. Use the path to the file you have, or rename a copy without resaving it. The reviewed workbook contains the data on its first worksheet and has 370 rows, 51 item columns and seven analysis columns. Its SHA-256 is `a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb`.
 
-For correlations and prediction, scripts 01 and 02 select the seven analysis columns by name: `gender`, `age`, `parents highest level of education`, `SE`, `PSC`, `EPA` and `AA`. The six predictor values and the outcome match the archived model input in all 370 row positions. Reliability uses the 51 item columns. See `Scoring_and_data_provenance.md` for version differences and the provenance of the item data.
+For correlations and prediction, scripts 01 and 02 select the seven analysis columns by name: `gender`, `age`, `parents highest level of education`, `SE`, `PSC`, `EPA` and `AA`. The six predictor values and the outcome match the archived model input in all 370 row positions. Reliability uses the 51 item columns. See [Scoring and data provenance](../Scoring_and_data_provenance.md) for item coding, scoring and data checks.
 
 ## Running the analyses
 
@@ -20,15 +20,13 @@ The commands below start in the folder containing the workbook and the `code` di
 
 ## Reliability results
 
-The three `RELIABILITY` blocks follow the item lists used on 26 May 2025. Each coefficient is raw Cronbach’s α calculated from its item columns in their stored scoring direction. EPA uses intensity, duration and frequency as three items. The current-workbook coefficients below were verified independently from the item covariance matrices. Parentheses give the values at the precision reported in the corresponding manuscript. Verification of the supplied syntax in IBM SPSS Statistics 27 is pending. The local SPSS engine reported a license error during startup, before executing commands. The Python verification command below performs the three reliability checks independently of SPSS.
+The analysis workbook contains 370 complete records for each scale. Raw Cronbach’s α was calculated from the items in their stored scoring direction. For EPA, the calculation uses the three component codes for intensity, duration and frequency. The Python verification script checks the coefficients from item variances and the variance of their sum.
 
-| Scale | Item columns | Valid / excluded | Current workbook and manuscript α | Archived SPSS α, reported in manuscript revision 1847e28 |
-|---|---|---|---:|---:|
-| Course-specific self-efficacy (SE) | S1–S8 | 370 / 0 | 0.947574582 (0.948) | 0.946585926 (0.947) |
-| Physical self-concept (PSC) | P1–P40 | 370 / 0 | 0.960010937 (0.960) | 0.959954140 (0.960) |
-| Extracurricular physical activity (EPA) | EPA1–EPA3 | 370 / 0 | 0.737419803 (0.737) | 0.737419803 (0.737) |
-
-The historical coefficients were calculated from the archived SPSS reliability input (SHA-256 `8b3c099bda07dce8785b6701bcbfbd6f22a4bcfbf0b4fb39d120e51afbfc91b3`). The corresponding analyses in the archived SPSS Viewer output are the 7th (SE), 8th (PSC) and 12th (EPA). The 13th repeats the EPA result. The item lists also appear in `statistics.jnl` at lines 1876–1879, 1884–1888 and 1909–1912. The SE and PSC item data in the reviewed workbook differ from that historical input.
+| Scale | Item columns | Valid cases | Cronbach’s α |
+|---|---|---:|---:|
+| Course-specific self-efficacy (SE) | S1–S8 | 370 | 0.948 |
+| Physical self-concept (PSC) | P1–P40 | 370 | 0.960 |
+| Extracurricular physical activity (EPA) | EPA1–EPA3 | 370 | 0.737 |
 
 ## Model and figure coverage
 

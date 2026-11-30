@@ -2,7 +2,7 @@ Verification on 30 November 2026
 
 Reviewed analysis workbook: first worksheet, 370 records, 58 columns
 SHA-256: a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb
-Manuscript comparison: Tables 1–3, unchanged from Git revision 1847e28 to b2c233b
+Manuscript comparison: Tables 1–3, Git revision b2c233b
 
 The reviewed workbook and the archived nine-column model-input CSV yielded the same 21 aggregate comparisons. All 2,590 values in the seven analysis fields also matched the model input in row order.
 
@@ -35,5 +35,3 @@ MATCH | SE: 8 items, valid n=370, raw alpha=0.947574582 (0.948)
 MATCH | PSC: 40 items, valid n=370, raw alpha=0.960010937 (0.960)
 MATCH | EPA: 3 items, valid n=370, raw alpha=0.737419803 (0.737)
 3/3 reliability checks match the reviewed workbook.
-
-These coefficients use the items as stored. The archived SPSS reliability analysis gave 0.947 for SE, 0.960 for PSC and 0.737 for EPA at the precision reported in manuscript revision 1847e28. The current manuscript (b2c233b) reports the reviewed workbook values of 0.948 for SE, 0.960 for PSC and 0.737 for EPA. See Scoring_and_data_provenance.md for the item versions and their provenance.

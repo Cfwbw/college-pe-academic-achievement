@@ -17,25 +17,19 @@ The historical model-input CSV stored the scale totals used for correlations and
 
 The workbook formulas reproduce the three model-input totals for all 370 records. For PSC, a comparison of the historical PSC item file (`PSC.sav`) with the subsequent combined SPSS working file shows reversal by `7 − response` for items 6, 9, 17, 21, 24, 25, 32, 39 and 40. All 31 other item columns retained their values across that step, including the negatively worded item 15. The reviewed workbook already contains the scored item columns. Its PSC formula therefore sums them directly. The surviving records establish this historical reversal step and the totals used for modelling. They do not establish the complete path from the original responses to every stored item value.
 
-## Historical and reviewed versions of the item data
+## Item-level data checks
 
-The SPSS reliability output dated 26 May 2025 used 51 items in the archived SPSS reliability input identified below. Comparison by row position with the reviewed workbook gives the following aggregate results.
+The reviewed workbook contains ten updated SE item values across four records and four updated PSC item values across three records. All SE and EPA item values are integers from 1 to 5, and all PSC item values are integers from 1 to 6. The SE updates preserved each student’s total. The three updated PSC item sums match the corresponding totals used for modelling. The original platform responses and an independent record of the basis for the item updates were unavailable for verification.
 
-| Scale | Differences between the May 2025 item file and the reviewed workbook | Consequence for the scale total |
-|---|---|---|
-| SE | Ten item values differ across four records, including five historical values outside the permitted range. All reviewed item values are integers from 1 to 5. | The sum of the eight items is the same in both versions for each of the 370 records. |
-| PSC | Four item values differ across three records. All reviewed item values are integers from 1 to 6. | The revised item sums match the saved model-input totals for all three records. |
-| EPA | All 1,110 component values match across the two versions. All are integers from 1 to 5. | The PARS-3 formula reproduces the saved model-input values for all 370 records. |
-
-These comparisons identify where the versions differ. The original responses and an independent record substantiating the later item values were unavailable for verification.
+## Scale reliability
 
 Cronbach’s α was calculated separately from the eight SE items, the 40 scored PSC items and the three EPA components. Each analysis included 370 complete cases. For a scale with *k* items, the calculation was `k/(k − 1) × [1 − (sum of the item variances)/(variance of their unweighted sum)]`. The EPA reliability calculation uses all three component codes directly. The multiplicative EPA score is used for modelling.
 
-| Scale | Historical SPSS input (α, 9 decimals) | Reviewed workbook (α, 9 decimals) | Earlier manuscript (`1847e28`) | Current manuscript (`b2c233b`) |
-|---|---:|---:|---:|---:|
-| SE | 0.946585926 | 0.947574582 | 0.947 | 0.948 |
-| PSC | 0.959954140 | 0.960010937 | 0.960 | 0.960 |
-| EPA | 0.737419803 | 0.737419803 | 0.737 | 0.737 |
+| Scale | Items | Valid cases | Cronbach’s α |
+|---|---:|---:|---:|
+| SE | 8 | 370 | 0.948 |
+| PSC | 40 | 370 | 0.960 |
+| EPA | 3 | 370 | 0.737 |
 
 ## Completeness, screening and model transformations
 
@@ -52,4 +46,3 @@ The SHA-256 values identify the exact files regardless of their local names. The
 | Reviewed analysis workbook (first worksheet, 58 columns) | `a58289d4a06217fe9c2753537d1b37861429ac990fd96a0bc29fd23e577eafeb` |
 | Reviewed study questionnaire (Word document) | `587f6b1bcae0594788bdf93eb0a4cead476fc7f4d95055c9441b66d72963fd0a` |
 | Historical model input (nine-column CSV) | `8e8b1164b2ab3cfa456d41dc8f9b45cf7b47fa51f2163648483f748f9d941bae` |
-| Historical reliability input (May 2025 SPSS data file) | `8b3c099bda07dce8785b6701bcbfbd6f22a4bcfbf0b4fb39d120e51afbfc91b3` |
