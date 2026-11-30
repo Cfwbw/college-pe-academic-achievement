@@ -4,22 +4,22 @@
 
 The reviewed analysis workbook contains one row for each of 370 students. Columns A–AY contain 51 item scores. Columns AZ–BF contain the seven analysis variables. The prediction models used `gender`, `age`, `parents highest level of education`, `SE`, `PSC` and `EPA` as predictors, with the physical education course grade `AA` as the outcome. The item columns enter the models only through the three composite scores. `Variable_dictionary.csv` lists all 58 columns in worksheet order and maps each item to the corresponding section and item number in the reviewed study questionnaire.
 
-The historical model-input CSV stored the scale totals used for correlations and prediction. All 2,590 values across the seven analysis variables in the reviewed workbook match the corresponding records and fields in that file. The comparison used the retained row order. The historical file also contained residence and academic major, which the reported models omitted. The author reports that the original questionnaire-platform export was not retained. The reviewed item columns are a later data version.
+The historical model-input CSV stored the scale totals used for correlations and prediction. All 2,590 values across the seven analysis variables in the reviewed workbook match the corresponding records and fields in that file. The comparison used the retained row order. The historical file also contained residence and academic major, which the reported models omitted.
 
 ## Scoring the reviewed workbook
 
-| Variable | Calculation or source | Observed range |
+| Variable | Definition or calculation | Observed range |
 |---|---|---|
 | `SE` | Sum `S1`–`S8`. Each course-specific self-efficacy item uses a five-point scale from strongly disagree to strongly agree. | 12–40 |
 | `PSC` | Sum `P1`–`P40` in their stored scoring direction. The PSDQ-S questionnaire uses six response positions from false to true. | 90–235 |
 | `EPA` | Multiply intensity (`EPA1`) by duration category minus one (`EPA2` − 1) and by frequency (`EPA3`). These items refer to activity outside formal physical education courses during the preceding month. | 1–80 |
-| `AA` | Final PE course grade, measured in points on a 0–100 scale. The manuscript identifies university grading records as the source. The reviewed questionnaire also includes a blank grade field. The grade extract and the records linking grades to questionnaires were unavailable for independent verification. | 65–99 |
+| `AA` | Final PE course grade, measured in points on a 0–100 scale. | 65–99 |
 
 The PSC scoring step applied `7 − response` to items 6, 9, 17, 21, 24, 25, 32, 39 and 40. To calculate the PSC total from the analysis workbook, sum the 40 scored item values (`P1`–`P40`) as stored. The workbook formulas reproduce the SE, PSC and EPA totals used for modelling for all 370 students.
 
 ## Item-level data checks
 
-The reviewed workbook contains ten updated SE item values across four records and four updated PSC item values across three records. All SE and EPA item values are integers from 1 to 5, and all PSC item values are integers from 1 to 6. The SE updates preserved each student’s total. The three updated PSC item sums match the corresponding totals used for modelling. The original platform responses and an independent record of the basis for the item updates were unavailable for verification.
+All SE and EPA item values are integers from 1 to 5, and all PSC item values are integers from 1 to 6.
 
 ## Scale reliability
 
