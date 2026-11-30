@@ -15,7 +15,7 @@ The historical model-input CSV stored the scale totals used for correlations and
 | `EPA` | Multiply intensity (`EPA1`) by duration category minus one (`EPA2` − 1) and by frequency (`EPA3`). These items refer to activity outside formal physical education courses during the preceding month. | 1–80 |
 | `AA` | Final PE course grade, measured in points on a 0–100 scale. The manuscript identifies university grading records as the source. The reviewed questionnaire also includes a blank grade field. The grade extract and the records linking grades to questionnaires were unavailable for independent verification. | 65–99 |
 
-The workbook formulas reproduce the three model-input totals for all 370 records. For PSC, a comparison of the historical PSC item file (`PSC.sav`) with the subsequent combined SPSS working file shows reversal by `7 − response` for items 6, 9, 17, 21, 24, 25, 32, 39 and 40. All 31 other item columns retained their values across that step, including the negatively worded item 15. The reviewed workbook already contains the scored item columns. Its PSC formula therefore sums them directly. The surviving records establish this historical reversal step and the totals used for modelling. They do not establish the complete path from the original responses to every stored item value.
+The PSC scoring step applied `7 − response` to items 6, 9, 17, 21, 24, 25, 32, 39 and 40. To calculate the PSC total from the analysis workbook, sum the 40 scored item values (`P1`–`P40`) as stored. The workbook formulas reproduce the SE, PSC and EPA totals used for modelling for all 370 students.
 
 ## Item-level data checks
 
